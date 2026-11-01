@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@freeovulationtracker/cycle-math Documentation | Clinical Fertility & Ovulation Math Engine</title>
+  <meta name="description" content="Official documentation for @freeovulationtracker/cycle-math: Open-source, zero-dependency TypeScript/JavaScript library for clinical reproductive cycle modeling, Wilcox fertile window kinetics, blastocyst implantation, and hCG doubling.">
+  <meta name="keywords" content="ovulation calculator math, wilcox fertile window, cycle-math, fertility algorithm, hcg doubling formula, implantation window math, open source fertility">
+  <link rel="canonical" href="https://freeovulationtracker.com/">
+  
+  <!-- Modern clean typography & styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --primary-light: #ffe4e6;
+      --primary-dark: #881337;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --bg-main: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-card: #182234;
+      --border: #334155;
+      --border-focus: #fb7185;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --code-bg: #090d16;
+      --badge-bg: rgba(225, 29, 72, 0.15);
+      --badge-border: rgba(225, 29, 72, 0.35);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: #fda4af;
+      text-decoration: none;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header & Nav */
+    header {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #fff;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .btn-hub {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff !important;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.3);
+      text-decoration: none !important;
+      transition: all 0.2s ease;
+    }
+
+    .btn-hub:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.45);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 3.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      border-radius: 9999px;
+      color: #fda4af;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #fda4af, #f43f5e, #fb7185);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .install-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      color: #38bdf8;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .copy-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover {
+      color: var(--text-main);
+      background: var(--border);
+    }
+
+    /* Badges Bar */
+    .badges-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 4rem;
+    }
+
+    .badge-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+      color: #f43f5e;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+    }
+
+    /* 10 Calculators Showcase Grid */
+    .calculators-section {
+      padding: 5rem 0;
+      background: linear-gradient(180deg, var(--bg-main) 0%, #131b2e 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .calc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .calc-card:hover {
+      border-color: var(--border-focus);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .calc-card.featured {
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      background: linear-gradient(145deg, #1f273d, #161e31);
+    }
+
+    .calc-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .calc-icon {
+      font-size: 1.75rem;
+      background: var(--bg-surface);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .calc-card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .calc-card-title a {
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .calc-card-title a:hover {
+      color: #fda4af;
+    }
+
+    .calc-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .calc-features {
+      list-style: none;
+      margin-bottom: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .calc-features li {
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .calc-features li::before {
+      content: "•";
+      color: #f43f5e;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .calc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fda4af;
+      text-decoration: none;
+    }
+
+    .calc-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Live Interactive Sandbox */
+    .demo-section {
+      padding: 5rem 0;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .demo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .demo-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--border-focus);
+    }
+
+    .btn-calc {
+      width: 100%;
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+      border: none;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-calc:hover {
+      background: #be123c;
+    }
+
+    .results-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    .results-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .prob-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .prob-table th, .prob-table td {
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prob-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .badge-peak {
+      background: rgba(225, 29, 72, 0.25);
+      color: #fda4af;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .badge-mod {
+      background: rgba(14, 165, 233, 0.25);
+      color: #7dd3fc;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    /* API Reference / Code blocks */
+    .api-section {
+      padding: 5rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .code-card {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .code-card-header {
+      background: var(--bg-surface);
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    pre {
+      padding: 1.25rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    .code-keyword { color: #f43f5e; font-weight: 600; }
+    .code-func { color: #38bdf8; }
+    .code-string { color: #4ade80; }
+    .code-comment { color: #64748b; font-style: italic; }
+    .code-type { color: #fbbf24; }
+    .code-number { color: #c084fc; }
+
+    /* Footer */
+    footer {
+      background: #090d16;
+      border-top: 1px solid var(--border);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-col h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      color: var(--text-main);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-col ul a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover {
+      color: #fda4af;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-wrapper">
+      <div class="logo-group">
+        <span class="logo-badge">cycle-math</span>
+        <span>@freeovulationtracker</span>
+      </div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#calculators">Calculators</a></li>
+          <li><a href="#demo">Live Sandbox</a></li>
+          <li><a href="#api">API Docs</a></li>
+          <li><a href="#evidence">Clinical Evidence</a></li>
+          <li>
+            <a href="https://freeovulationtracker.com/" rel="dofollow" class="btn-hub" title="Visit Free Ovulation Tracker Homepage">
+              Live Tracker ↗
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-pill">
+        <span>🔬 Clinical Reproductive Endocrinology Engine</span>
+      </div>
+      <h1 class="hero-title">
+        Clinical Fertility Mathematics <br>
+        <span>Zero Dependencies. 100% Client-Side.</span>
+      </h1>
+      <p class="hero-subtitle">
+        An open-source TypeScript & JavaScript calculation library implementing the landmark Wilcox (NEJM) 6-day fertile window model, blastocyst implantation kinetics, and quantitative serum hCG doubling curves.
+      </p>
+
+      <div class="hero-cta">
+        <div class="install-box">
+          <span>npm install @freeovulationtracker/cycle-math</span>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('npm install @freeovulationtracker/cycle-math'); this.innerText='Copied!'; setTimeout(()=>this.innerText='Copy', 2000)">Copy</button>
+        </div>
+        <a href="https://freeovulationtracker.com/" rel="dofollow" class="btn-hub" style="padding: 0.75rem 1.5rem; font-size: 1rem;">
+          Explore FreeOvulationTracker.com Hub
+        </a>
+      </div>
+
+      <div class="badges-bar">
+        <span class="badge-chip">✓ NEJM Peer-Reviewed Equations</span>
+        <span class="badge-chip">✓ Zero External Dependencies</span>
+        <span class="badge-chip">✓ Strict TypeScript Typings</span>
+        <span class="badge-chip">✓ 100% Client-Side Privacy (HIPAA/GDPR Safe)</span>
+        <span class="badge-chip">✓ MIT Open-Source License</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live 10 Calculators Showcase Grid -->
+  <section class="calculators-section" id="calculators">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Production Implementations</span>
+        <h2 class="section-title">Explore All 10 Clinical Calculators</h2>
+        <p class="section-desc">
+          Every algorithm in this library powers the free, privacy-first fertility applications on 
+          <a href="https://freeovulationtracker.com/" rel="dofollow" style="font-weight: 700; color: #fda4af;">Free Ovulation Tracker</a>. 
+          Explore the live interactive clinical tools below:
+        </p>
+      </div>
+
+      <div class="calc-grid">
+
+        <!-- Calculator 1: Core Hub -->
+        <article class="calc-card featured">
+          <div>
+            <div class="calc-card-header">
+              <div class="calc-icon">🌸</div>
+              <h3 class="calc-card-title">
+                <a href="https://freeovulationtracker.com/" rel="dofollow">Free Ovulation Calculator & Calendar</a>
+              </h3>
+            </div>
+            <p class="calc-desc">
+              The flagship 6-day fertile window predictor implementing Wilcox NEJM daily conception probabilities, personal luteal phase length customization, and multi-month ovulation calendar forecasts.
+            </p>
+            <ul class="calc-features">
+              <li>Wilcox 6-day window calculation (O-5 through O)</li>
+              <li>Daily conception probability scores (10% to 33%)</li>
+              <li>Interactive printable calendar and cycle export</li>
+            </ul>
+          </div>
+          <a href="https://freeovulationtracker.com/" rel="dofollow" class="calc-link" title="Launch Free Ovulation Calculator">
+            Open Calculator Online ↗
+          </a>
+        </article>
+
+        <!-- Calculator 2: BBT -->
+        <article class="calc-card">
+          <div>
+            <div class="calc-card-header">
+              <div class="calc-icon">🌡️</div>
+              <h3 class="calc-card-title">
+                <a href="https://freeovulationtracker.com/bbt-ovulation-calculator/" rel="dofollow">Basal Body Temperature (BBT) Calculator</a>
+              </h3>
+            </div>
+            <p class="calc-desc">
+              Detects the biphasic thermal shift driven by corpus luteum progesterone secretion, automatically calculating coverlines and confirming retrospective ovulation dates.
+            </p>
+            <ul class="calc-features">
+              <li>Biphasic temperature shift identification (0.4°F–1.0°F)</li>
+              <li>3-over-6 coverline rule automation</li>
+              <li>Retrospective luteal phase validation</li>
+            </ul>
+          </div>
+          <a href="https://freeovulationtracker.com/bbt-ovulation-calculator/" rel="dofollow" class="calc-link" title="Launch BBT Calculator">
+            Open BBT Calculator ↗
+          </a>
+        </article>
+
+        <!-- Calculator 3: Clomid & Letrozole -->
+        <article class="calc-card">
+          <div>
+            <div class="calc-card-header">
+              <div class="calc-icon">💊</div>
+              <h3 class="calc-card-title">
+                <a href="https://freeovulationtracker.com/clomid-letrozole-ovulation-calculator/" rel="dofollow">Clomid & Letrozole Ovulation Calculator</a>
+              </h3>
+            </div>
+            <p class="calc-desc">
+              Protocol-specific timelines for medicated induction cycles (Days 3–7 or Days 5–9), follicular ultrasound monitoring windows, and the 36-hour post-hCG trigger shot countdown.
+            </p>
+            <ul class="calc-features">
+              <li>Clomiphene citrate & letrozole (Femara) scheduling</li>
+              <li>Ultrasound follicle surveillance window prediction</li>
+              <li>36-hour trigger injection ovulation clock</li>
+            </ul>
+          </div>
+          <a href="https://freeovulationtracker.com/clomid-letrozole-ovulation-calculator/" rel="dofollow" class="calc-link" title="Launch Medicated Cycle Calculator">
+            Open Clomid/Letrozole Calculator ↗
+          </a>
+        </article>
+
+        <!-- Calculator 4: Conception Date -->
+        <article class="calc-card">
+          <div>
+            <div class="calc-card-header">
+              <div class="calc-icon">👶</div>
+              <h3 class="calc-card-title">
+                <a href="https://freeovulationtracker.com/conception-date-calculator/" rel="dofollow">Conception Date Calculator</a>
+              </h3>
+            </div>
+            <p class="calc-desc">
+              Precision reverse mathematical dating to determine the exact conception window and intercourse dates from estimated due date (EDD), crown-rump length (CRL), or IVF transfer.
+            </p>
+            <ul class="calc-features">
+              <li>Reverse calculations from 40-week Naegele’s rule EDD</li>
+              <li>First-trimester crown-rump length (CRL) sonogram matching</li>
+              <li>Day-3 and Day-5 blastocyst IVF embryo transfer dating</li>
+            </ul>
+          </div>
+          <a href="https://freeovulationtracker.com/conception-date-calculator/" rel="dofollow" class="calc-link" title="Launch Conception Date Calculator">
+            Open Conception Date Calculator ↗
+          </a>
+        </article>
+
+        <!-- Calculator 5: hCG Doubling -->
+        <article class="calc-card">
+          <div>
+            <div class="calc-card-header">
+              <div class="calc-icon">📈</div>
+              <h3 class="calc-card-title">
+                <a href="https://freeovulationtracker.com/hcg-calculator/" rel="dofollow">Beta hCG Doubling Time Calculator</a>
+              </h3>
+            </div>
+            <p class="calc-desc">
+              Serial quantitative beta hCG kinetics calculation evaluating exponential doubling time ($T_d$) in hours and 48-hour percentage rise with clinical reference benchmarks.
+            </p>
+            <ul class="calc-features">
+              <li>Exponential doubling hours: $(h \cdot \ln 2) / \ln(D_2 / D_1)$</li>
+              <li>Two-day percentage rate of rise calculation</li>
+              <li>DPO median reference ranges and clinical interpretations</li>
+            </ul>
+          </div>
+          <a href="https://freeovulationtracker.com/hcg-calculator/" rel="dofollow" class="calc-link" title="Launch hCG Doubling Calculator">
+            Open hCG Calculator ↗
+          </a>
+        </article>
+
+        <!-- Calculator 6: Implantation Calculator -->
+        <article class="calc-card">
+          <div>
+            <div class="calc-card-header">
+              <div class="calc-icon">🌱</div>
+              <h3 class="calc-card-title">
+                <a href="https://freeovulationtracker.com/implantation-calculator/" rel="dofollow">Blastocyst Implantation Calculator</a>
+              </h3>
+            </div>
+            <p class="calc-desc">
+              Physiological blastocyst attachment timeline (6–12 DPO) based on Wilcox NEJM data, pinpointing the 84% peak implantation window (8–10 DPO) and early testing milestones.
+            </p>
+            <ul class="calc-features">
+              <li>6–12 DPO endometrial attachment window mapping</li>
+              <li>8–10 DPO peak implantation statistical probability</li>
+              <li>Corpus luteum progesterone vs. hCG symptom differentiation</li>
+            </ul>
+          </div>
+          <a href="https://freeovulationtracker.com/implantation-calculator/" rel="dofollow" class="calc-link" title="Launch Implantation Calculator">
+            Open Implantation Calculator ↗
+          </a>
+        </article>
+
+        <!-- Calculator 7: Irregular Periods -->
+        <article class="calc-card">
+          <div>
+            <div class="calc-card-header">
+              <div class="calc-icon">🔄</div>
+              <h3 class="calc-card-title">
+                <a href="https://freeovulationtracker.com/irregular-period-ovulation-calculator/" rel="dofollow">Irregular Period Ovulation Calculator</a>
+              </h3>
+            </div>
+            <p class="calc-desc">
+              Dynamic variance algorithms for unpredictable cycles (PCOS, thyroid, hormonal shifts), calculating expanded fertile bands from shortest and longest historical cycle lengths.
+            </p>
+            <ul class="calc-features">
+              <li>Multi-cycle statistical interval modeling</li>
+              <li>Expanded fertile probability ranges (e.g. 26 to 42 days)</li>
+              <li>Biomarker override guidelines for fertile cervical mucus</li>
+            </ul>
+          </div>
+          <a href="https://freeovulationtracker.com/irregular-period-ovulation-calculator/" rel="dofollow" class="calc-link" title="Launch Irregular Periods Calculator">
+            Open Irregular Period Calculator ↗
+          </a>
+        </article>
+
+        <!-- Calculator 8: Luteal Phase -->
+        <article class="calc-card">
+          <div>
+            <div class="calc-card-header">
+              <div class="calc-icon">⏳</div>
+              <h3 class="calc-card-title">
+                <a href="https://freeovulationtracker.com/luteal-phase-calculator/" rel="dofollow">Luteal Phase Calculator</a>
+              </h3>
+            </div>
+            <p class="calc-desc">
+              Evaluates post-ovulatory luteal length from LH surge / thermal shift to menses, screening for luteal phase deficiency (LPD < 10 days) and progesterone insufficiency.
+            </p>
+            <ul class="calc-features">
+              <li>Exact luteal duration computation: (Cycle Length - Follicular Days)</li>
+              <li>Clinical classification: Short (<10d), Normal (11-16d), Long (>16d)</li>
+              <li>Endometrial receptivity and implantation adequacy guidance</li>
+            </ul>
+          </div>
+          <a href="https://freeovulationtracker.com/luteal-phase-calculator/" rel="dofollow" class="calc-link" title="Launch Luteal Phase Calculator">
+            Open Luteal Phase Calculator ↗
+          </a>
+        </article>
+
+        <!-- Calculator 9: OPK Start Day -->
+        <article class="calc-card">
+          <div>
+            <div class="calc-card-header">
+              <div class="calc-icon">🎯</div>
+              <h3 class="calc-card-title">
+                <a href="https://freeovulationtracker.com/opk-start-day-calculator/" rel="dofollow">OPK Start Day & LH Surge Calculator</a>
+              </h3>
+            </div>
+            <p class="calc-desc">
+              Eliminates wasted test strips and missed luteinizing hormone (LH) surges by calculating cycle-adjusted start testing dates, testing windows, and surge-to-ovulation timing.
+            </p>
+            <ul class="calc-features">
+              <li>Clinical testing day formula: (Cycle Length - 17) or (Shortest - 18)</li>
+              <li>12–36 hour LH surge to follicular rupture countdown</li>
+              <li>Optimal diurnal urine collection timing (10 AM – 8 PM)</li>
+            </ul>
+          </div>
+          <a href="https://freeovulationtracker.com/opk-start-day-calculator/" rel="dofollow" class="calc-link" title="Launch OPK Start Day Calculator">
+            Open OPK Calculator ↗
+          </a>
+        </article>
+
+        <!-- Calculator 10: Post-Birth Control & Loss -->
+        <article class="calc-card">
+          <div>
+            <div class="calc-card-header">
+              <div class="calc-icon">🕊️</div>
+              <h3 class="calc-card-title">
+                <a href="https://freeovulationtracker.com/post-birth-control-miscarriage-ovulation-calculator/" rel="dofollow">Post-Birth Control & Loss Calculator</a>
+              </h3>
+            </div>
+            <p class="calc-desc">
+              HPO axis endocrine restoration timeline after contraceptive cessation or pregnancy loss, factoring in withdrawal bleeding and beta hCG clearance to avoid false OPK positives.
+            </p>
+            <ul class="calc-features">
+              <li>Pill, IUD, implant, and Depo-Provera endocrine recovery models</li>
+              <li>Residual beta hCG clearance half-life tracking</li>
+              <li>First spontaneous ovulatory window detection</li>
+            </ul>
+          </div>
+          <a href="https://freeovulationtracker.com/post-birth-control-miscarriage-ovulation-calculator/" rel="dofollow" class="calc-link" title="Launch Post-Contraception Calculator">
+            Open Post-BC / Loss Calculator ↗
+          </a>
+        </article>
+
+        <!-- Bonus 11: Early Pregnancy Test Date -->
+        <article class="calc-card">
+          <div>
+            <div class="calc-card-header">
+              <div class="calc-icon">✨</div>
+              <h3 class="calc-card-title">
+                <a href="https://freeovulationtracker.com/pregnancy-test-calculator/" rel="dofollow">Early Pregnancy Test Date Calculator</a>
+              </h3>
+            </div>
+            <p class="calc-desc">
+              Determines the exact earliest and definitive home pregnancy test dates based on assay sensitivity thresholds (10 mIU/mL vs 25 mIU/mL) to eliminate false negative heartaches.
+            </p>
+            <ul class="calc-features">
+              <li>10–12 DPO early detection threshold calculations</li>
+              <li>14 DPO definitive testing benchmark</li>
+              <li>False-negative risk reduction by urine concentration</li>
+            </ul>
+          </div>
+          <a href="https://freeovulationtracker.com/pregnancy-test-calculator/" rel="dofollow" class="calc-link" title="Launch Pregnancy Test Date Calculator">
+            Open Pregnancy Test Calculator ↗
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Live Sandbox -->
+  <section class="demo-section" id="demo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Sandbox</span>
+        <h2 class="section-title">Live In-Browser Calculation Demo</h2>
+        <p class="section-desc">
+          Test the exact algorithms of <code>calculateFertileWindow()</code> right here in your browser. All computations execute locally via JavaScript without sending data across the network.
+        </p>
+      </div>
+
+      <div class="demo-grid">
+        <div class="demo-panel">
+          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; color: #fff;">Cycle Parameters</h3>
+          <form id="calculator-form" onsubmit="event.preventDefault(); runDemoCalculation();">
+            <div class="form-group">
+              <label for="demo-lmp">Last Menstrual Period (LMP Date):</label>
+              <input type="date" id="demo-lmp" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="demo-cycle">Average Menstrual Cycle Length (Days):</label>
+              <input type="number" id="demo-cycle" class="form-input" value="28" min="20" max="45" required>
+            </div>
+            <div class="form-group">
+              <label for="demo-luteal">Luteal Phase Duration (Days, Default 14):</label>
+              <input type="number" id="demo-luteal" class="form-input" value="14" min="9" max="18" required>
+            </div>
+            <button type="submit" class="btn-calc">Calculate 6-Day Fertile Window</button>
+          </form>
+        </div>
+
+        <div class="results-box">
+          <div class="results-title">
+            <span>📊</span> Calculated Fertile Window Results
+          </div>
+          <div id="results-content">
+            <p style="color: var(--text-dim); font-size: 0.95rem;">Select your LMP date and click calculate to view the Wilcox probability table.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Documentation -->
+  <section class="api-section" id="api">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Developer Reference</span>
+        <h2 class="section-title">TypeScript / JavaScript API Documentation</h2>
+        <p class="section-desc">
+          Clean, fully-typed functions with comprehensive validation and zero dependencies. Works in Node.js, browsers, Bun, Deno, React Native, and edge workers.
+        </p>
+      </div>
+
+      <!-- Method 1: calculateFertileWindow -->
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>calculateFertileWindow(lmpDate, cycleLength, lutealLength?)</span>
+          <span>TypeScript</span>
+        </div>
+        <pre><code><span class="code-keyword">import</span> { calculateFertileWindow } <span class="code-keyword">from</span> <span class="code-string">'@freeovulationtracker/cycle-math'</span>;
+
+<span class="code-comment">// Calculate 6-day Wilcox fertile window</span>
+<span class="code-keyword">const</span> lmp = <span class="code-keyword">new</span> <span class="code-type">Date</span>(<span class="code-string">'2026-11-01'</span>);
+<span class="code-keyword">const</span> result = <span class="code-func">calculateFertileWindow</span>(lmp, <span class="code-number">28</span>, <span class="code-number">14</span>);
+
+console.<span class="code-func">log</span>(result.ovulationDate);       <span class="code-comment">// 2026-11-15</span>
+console.<span class="code-func">log</span>(result.fertileWindowStart);  <span class="code-comment">// 2026-11-10 (O-5)</span>
+console.<span class="code-func">log</span>(result.fertileWindowEnd);    <span class="code-comment">// 2026-11-15 (Day O)</span>
+console.<span class="code-func">log</span>(result.dailyProbabilities);
+<span class="code-comment">/* Output:
+[
+  { daysToOvulation: -5, clinicalProbability: 0.10, fertilityLevel: 'Moderate' },
+  { daysToOvulation: -4, clinicalProbability: 0.16, fertilityLevel: 'Moderate' },
+  { daysToOvulation: -3, clinicalProbability: 0.14, fertilityLevel: 'Moderate' },
+  { daysToOvulation: -2, clinicalProbability: 0.27, fertilityLevel: 'Peak' },
+  { daysToOvulation: -1, clinicalProbability: 0.31, fertilityLevel: 'Peak' },
+  { daysToOvulation:  0, clinicalProbability: 0.33, fertilityLevel: 'Peak' }
+]
+*/</span></code></pre>
+      </div>
+
+      <!-- Method 2: calculateImplantationWindow -->
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>calculateImplantationWindow(ovulationDate)</span>
+          <span>TypeScript</span>
+        </div>
+        <pre><code><span class="code-keyword">import</span> { calculateImplantationWindow } <span class="code-keyword">from</span> <span class="code-string">'@freeovulationtracker/cycle-math'</span>;
+
+<span class="code-keyword">const</span> ovulation = <span class="code-keyword">new</span> <span class="code-type">Date</span>(<span class="code-string">'2026-11-15'</span>);
+<span class="code-keyword">const</span> implantation = <span class="code-func">calculateImplantationWindow</span>(ovulation);
+
+console.<span class="code-func">log</span>(implantation.implantationWindowStart); <span class="code-comment">// 6 DPO (Nov 21)</span>
+console.<span class="code-func">log</span>(implantation.peakImplantationStart);     <span class="code-comment">// 8 DPO (Nov 23)</span>
+console.<span class="code-func">log</span>(implantation.peakImplantationEnd);       <span class="code-comment">// 10 DPO (Nov 25, ~84% of implantations)</span>
+console.<span class="code-func">log</span>(implantation.earliestHcgDetectionDate);  <span class="code-comment">// 11 DPO (Nov 26)</span>
+console.<span class="code-func">log</span>(implantation.definitivePregnancyTestDate);<span class="code-comment">// 14 DPO (Nov 29)</span></code></pre>
+      </div>
+
+      <!-- Method 3: calculateHcgDoublingTime -->
+      <div class="code-card">
+        <div class="code-card-header">
+          <span>calculateHcgDoublingTime(draw1, draw2, hoursApart)</span>
+          <span>TypeScript</span>
+        </div>
+        <pre><code><span class="code-keyword">import</span> { calculateHcgDoublingTime } <span class="code-keyword">from</span> <span class="code-string">'@freeovulationtracker/cycle-math'</span>;
+
+<span class="code-comment">// First draw: 180 mIU/mL, Second draw: 490 mIU/mL 48 hours later</span>
+<span class="code-keyword">const</span> kinetics = <span class="code-func">calculateHcgDoublingTime</span>(<span class="code-number">180</span>, <span class="code-number">490</span>, <span class="code-number">48</span>);
+
+console.<span class="code-func">log</span>(kinetics.doublingTimeHours);        <span class="code-comment">// 33.2 hours</span>
+console.<span class="code-func">log</span>(kinetics.twoDayPercentageIncrease); <span class="code-comment">// 172.2%</span>
+console.<span class="code-func">log</span>(kinetics.trend);                    <span class="code-comment">// "Normal Doubling"</span>
+console.<span class="code-func">log</span>(kinetics.clinicalInterpretation);
+<span class="code-comment">// "Typical early pregnancy doubling trajectory (33.2 hours; ~172.2% 48h rise)."</span></code></pre>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Clinical Evidence Section -->
+  <section class="demo-section" id="evidence" style="background: var(--bg-card); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Peer-Reviewed Foundation</span>
+        <h2 class="section-title">Clinical References & Literature</h2>
+        <p class="section-desc">
+          Unlike proprietary consumer apps using arbitrary black-box algorithms, 
+          <code>@freeovulationtracker/cycle-math</code> strictly adheres to published peer-reviewed reproductive physiology:
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+        <div style="background: var(--bg-surface); padding: 1.75rem; border-radius: var(--radius); border: 1px solid var(--border);">
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff;">Wilcox NEJM 1995 Fertile Window Model</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+            Wilcox AJ, Weinberg CR, Baird DD. <em>Timing of sexual intercourse in relation to ovulation — Effects on the probability of conception, risk of loss, and the gender of the baby.</em> <strong>New England Journal of Medicine</strong> 1995; 333:1517-1521.
+          </p>
+          <p style="color: var(--text-dim); font-size: 0.85rem;">
+            Established that viable conception is confined exclusively to the 6-day window ending on the day of ovulation, with maximum single-day conception rates at O-2 (27%), O-1 (31%), and Day O (33%).
+          </p>
+        </div>
+
+        <div style="background: var(--bg-surface); padding: 1.75rem; border-radius: var(--radius); border: 1px solid var(--border);">
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff;">Wilcox NEJM 1999 Implantation Kinetics</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+            Wilcox AJ, Baird DD, Weinberg CR. <em>Time of implantation of the conceptus and loss of pregnancy.</em> <strong>New England Journal of Medicine</strong> 1999; 340:1796-1799.
+          </p>
+          <p style="color: var(--text-dim); font-size: 0.85rem;">
+            Demonstrated that 84% of successful human conceptus implantations occur between 8 and 10 days post-ovulation (DPO), and that risk of early pregnancy loss increases dramatically with late implantation (>11 DPO).
+          </p>
+        </div>
+
+        <div style="background: var(--bg-surface); padding: 1.75rem; border-radius: var(--radius); border: 1px solid var(--border);">
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.5rem; color: #fff;">Exponential hCG Doubling Kinetics</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+            Kadar N, Caldwell BV, Romero R. <em>A method of screening for ectopic pregnancy and its application.</em> <strong>Obstetrics & Gynecology</strong> 1981; 58:162–166.
+          </p>
+          <p style="color: var(--text-dim); font-size: 0.85rem;">
+            Formalized the mathematical exponential doubling rate formula: $T_d = \frac{h \cdot \ln(2)}{\ln(D_2 / D_1)}$ used worldwide in clinical obstetrics to assess early gestational health.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo-group" style="margin-bottom: 1rem;">
+            <span class="logo-badge">cycle-math</span>
+            <span>Free Ovulation Tracker</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; max-width: 380px;">
+            Open-source clinical fertility mathematics library maintained by the clinical advisory and engineering teams at 
+            <a href="https://freeovulationtracker.com/" rel="dofollow" style="font-weight: 700; color: #fda4af;">Free Ovulation Tracker</a>.
+          </p>
+          <p style="color: var(--text-dim); font-size: 0.85rem;">
+            100% Client-Side Privacy. Zero Tracking. Open-Source under MIT License.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clinical Calculators</h4>
+          <ul>
+            <li><a href="https://freeovulationtracker.com/" rel="dofollow">Ovulation Calculator</a></li>
+            <li><a href="https://freeovulationtracker.com/bbt-ovulation-calculator/" rel="dofollow">BBT Calculator</a></li>
+            <li><a href="https://freeovulationtracker.com/clomid-letrozole-ovulation-calculator/" rel="dofollow">Clomid & Letrozole</a></li>
+            <li><a href="https://freeovulationtracker.com/conception-date-calculator/" rel="dofollow">Conception Date</a></li>
+            <li><a href="https://freeovulationtracker.com/hcg-calculator/" rel="dofollow">Beta hCG Doubling</a></li>
+            <li><a href="https://freeovulationtracker.com/implantation-calculator/" rel="dofollow">Implantation Window</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>More Calculators</h4>
+          <ul>
+            <li><a href="https://freeovulationtracker.com/irregular-period-ovulation-calculator/" rel="dofollow">Irregular Periods</a></li>
+            <li><a href="https://freeovulationtracker.com/luteal-phase-calculator/" rel="dofollow">Luteal Phase Calculator</a></li>
+            <li><a href="https://freeovulationtracker.com/opk-start-day-calculator/" rel="dofollow">OPK Test Start Day</a></li>
+            <li><a href="https://freeovulationtracker.com/post-birth-control-miscarriage-ovulation-calculator/" rel="dofollow">Post-Birth Control & Loss</a></li>
+            <li><a href="https://freeovulationtracker.com/pregnancy-test-calculator/" rel="dofollow">Pregnancy Test Date</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Clinical Resources</h4>
+          <ul>
+            <li><a href="https://freeovulationtracker.com/medical-review/" rel="dofollow">Medical Review Board</a></li>
+            <li><a href="https://freeovulationtracker.com/about-us/" rel="dofollow">About Our Mission</a></li>
+            <li><a href="https://freeovulationtracker.com/embed/" rel="dofollow">Embeddable Widget</a></li>
+            <li><a href="https://freeovulationtracker.com/privacy/" rel="dofollow">Privacy Architecture</a></li>
+            <li><a href="https://github.com/tecgrids12-creator/freeovulationtracker" rel="dofollow">GitHub Repository</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Free Ovulation Tracker. Released under the MIT Open Source License. Medical calculations are provided for educational and clinical planning purposes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Demo Logic -->
+  <script>
+    // Set default LMP to 14 days ago
+    const today = new Date();
+    const defaultLmp = new Date(today.getTime() - 14 * 86400000);
+    document.getElementById('demo-lmp').value = defaultLmp.toISOString().split('T')[0];
+
+    function runDemoCalculation() {
+      const lmpVal = document.getElementById('demo-lmp').value;
+      const cycleLength = parseInt(document.getElementById('demo-cycle').value, 10);
+      const lutealLength = parseInt(document.getElementById('demo-luteal').value, 10);
+
+      if (!lmpVal) return;
+
+      const lmpDate = new Date(lmpVal + 'T00:00:00');
+      const baseTime = lmpDate.getTime();
+      const follicularDays = Math.max(1, cycleLength - lutealLength);
+      const MS_PER_DAY = 86400000;
+
+      const ovulationDate = new Date(baseTime + follicularDays * MS_PER_DAY);
+      const fertileStart = new Date(ovulationDate.getTime() - 5 * MS_PER_DAY);
+      const nextPeriod = new Date(baseTime + cycleLength * MS_PER_DAY);
+
+      const wilcox = [
+        { offset: -5, prob: '10%', level: 'Moderate', badge: 'badge-mod' },
+        { offset: -4, prob: '16%', level: 'Moderate', badge: 'badge-mod' },
+        { offset: -3, prob: '14%', level: 'Moderate', badge: 'badge-mod' },
+        { offset: -2, prob: '27%', level: 'Peak', badge: 'badge-peak' },
+        { offset: -1, prob: '31%', level: 'Peak', badge: 'badge-peak' },
+        { offset:  0, prob: '33%', level: 'Peak (Ovulation)', badge: 'badge-peak' }
+      ];
+
+      const formatDate = (d) => d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+
+      let html = `
+        <div style="margin-bottom: 1.25rem;">
+          <div style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.35rem;">
+            Estimated Ovulation Date: <strong style="color: #fda4af;">${formatDate(ovulationDate)}</strong>
+          </div>
+          <div style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.35rem;">
+            6-Day Fertile Window: <strong style="color: #fff;">${formatDate(fertileStart)} – ${formatDate(ovulationDate)}</strong>
+          </div>
+          <div style="font-size: 0.95rem; color: var(--text-muted);">
+            Estimated Next Menses: <strong style="color: #fff;">${formatDate(nextPeriod)}</strong>
+          </div>
+        </div>
+
+        <table class="prob-table">
+          <thead>
+            <tr>
+              <th>Cycle Day</th>
+              <th>Calendar Date</th>
+              <th>Conception Odds</th>
+              <th>Fertility Tier</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      wilcox.forEach(item => {
+        const d = new Date(ovulationDate.getTime() + item.offset * MS_PER_DAY);
+        const dayLabel = item.offset === 0 ? 'Day of Ovulation (O)' : `O ${item.offset} days`;
+        html += `
+          <tr>
+            <td style="font-weight: 600; color: #fff;">${dayLabel}</td>
+            <td style="color: var(--text-muted);">${formatDate(d)}</td>
+            <td style="color: #38bdf8; font-weight: 700;">${item.prob}</td>
+            <td><span class="${item.badge}">${item.level}</span></td>
+          </tr>
+        `;
+      });
+
+      html += `
+          </tbody>
+        </table>
+        <div style="margin-top: 1.25rem; font-size: 0.85rem; color: var(--text-dim); text-align: center;">
+          Powered by Wilcox et al. NEJM 1995 algorithm via <a href="https://freeovulationtracker.com/" rel="dofollow">Free Ovulation Tracker</a>
+        </div>
+      `;
+
+      document.getElementById('results-content').innerHTML = html;
+    }
+
+    // Run automatically on initial load
+    runDemoCalculation();
+  </script>
+</body>
+</html>

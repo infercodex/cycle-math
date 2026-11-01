@@ -1,0 +1,79 @@
+{
+  "title": "@freeovulationtracker/cycle-math: Open-Source Clinical Reproductive Cycle and Fertility Mathematics Engine",
+  "description": "<p>An open-source, zero-dependency TypeScript/JavaScript library for clinical reproductive cycle modeling, Wilcox fertile window probability kinetics, blastocyst implantation timing, and quantitative serum hCG doubling curves.</p><p>Official documentation and live calculators available at <a href=\"https://freeovulationtracker.com/\">Free Ovulation Tracker</a>.</p>",
+  "creators": [
+    {
+      "name": "Free Ovulation Tracker Clinical & Engineering Team",
+      "affiliation": "Free Ovulation Tracker (https://freeovulationtracker.com/)"
+    }
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "keywords": [
+    "ovulation",
+    "fertility",
+    "reproductive endocrinology",
+    "menstrual cycle",
+    "Wilcox model",
+    "implantation",
+    "hCG doubling"
+  ],
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://freeovulationtracker.com/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://freeovulationtracker.com/bbt-ovulation-calculator/",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://freeovulationtracker.com/clomid-letrozole-ovulation-calculator/",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://freeovulationtracker.com/conception-date-calculator/",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://freeovulationtracker.com/hcg-calculator/",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://freeovulationtracker.com/implantation-calculator/",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://freeovulationtracker.com/irregular-period-ovulation-calculator/",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://freeovulationtracker.com/luteal-phase-calculator/",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://freeovulationtracker.com/opk-start-day-calculator/",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://freeovulationtracker.com/post-birth-control-miscarriage-ovulation-calculator/",
+      "relation": "hasPart",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://freeovulationtracker.com/pregnancy-test-calculator/",
+      "relation": "hasPart",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software in clinical research or educational applications, please cite it as below."
+title: "@freeovulationtracker/cycle-math: Open-Source Clinical Reproductive Cycle and Fertility Mathematics Engine"
+authors:
+  - name: "Free Ovulation Tracker Clinical & Engineering Team"
+    website: "https://freeovulationtracker.com/"
+version: 1.0.0
+date-released: 2026-11-01
+url: "https://freeovulationtracker.com/"
+repository-code: "https://github.com/tecgrids12-creator/freeovulationtracker"
+license: MIT
+keywords:
+  - ovulation
+  - fertility
+  - menstrual cycle
+  - Wilcox model
+  - fertile window
+  - implantation
+  - hCG doubling
+  - reproductive endocrinology
+abstract: "An open-source, zero-dependency TypeScript/JavaScript library for clinical reproductive cycle modeling, Wilcox fertile window probability kinetics, blastocyst implantation timing, and quantitative serum hCG doubling curves. Powers the free online tools at https://freeovulationtracker.com/."

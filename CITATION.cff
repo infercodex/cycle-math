@@ -19,3 +19,4 @@ keywords:
   - hCG doubling
   - reproductive endocrinology
 abstract: "An open-source, zero-dependency TypeScript/JavaScript library for clinical reproductive cycle modeling, Wilcox fertile window probability kinetics, blastocyst implantation timing, and quantitative serum hCG doubling curves. Powers the free online tools at https://freeovulationtracker.com/."
+

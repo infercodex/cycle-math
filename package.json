@@ -2,7 +2,7 @@
   "name": "@freeovulationtracker/cycle-math",
   "version": "1.0.0",
   "type": "module",
-  "description": "Open-source, clinical-grade reproductive cycle and fertility mathematics library implementing Wilcox (NEJM) fertile window and implantation models.",
+  "description": "Open-source reproductive cycle and fertility mathematics library for education and planning, implementing Wilcox (NEJM) fertile-window and implantation models. Educational estimates only; not medical advice.",
   "main": "index.ts",
   "types": "index.ts",
   "scripts": {
@@ -10,8 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tecgrids12-creator/freeovulationtracker.git",
-    "directory": "packages/cycle-math"
+    "url": "https://github.com/infercodex/cycle-math.git"
   },
   "homepage": "https://freeovulationtracker.com/",
   "keywords": [
@@ -22,11 +21,9 @@
     "fertile-window",
     "implantation",
     "hcg-doubling",
-    "reproduction",
-    "obgyn",
-    "reproductive-endocrinology"
+    "reproduction"
   ],
-  "author": "Free Ovulation Tracker Engineering & Clinical Advisory Team",
+  "author": "Free Ovulation Tracker Team",
   "license": "MIT",
   "publishConfig": {
     "access": "public"

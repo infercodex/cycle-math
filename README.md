@@ -2,35 +2,29 @@
 
 [![Powered by Free Ovulation Tracker](https://img.shields.io/badge/Powered%20by-FreeOvulationTracker.com-d946ef?style=for-the-badge&logo=heart&logoColor=white)](https://freeovulationtracker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Clinical Evidence](https://img.shields.io/badge/Evidence-NEJM%20Peer--Reviewed-emerald?style=for-the-badge)](https://freeovulationtracker.com/medical-review/)
+[![Evidence](https://img.shields.io/badge/Evidence-NEJM%20Peer--Reviewed-emerald?style=for-the-badge)](https://freeovulationtracker.com/medical-review/)
 
-A zero-dependency, open-source TypeScript/JavaScript library for clinical-grade reproductive cycle mathematics, fertile window probability modeling, blastocyst implantation timing, and quantitative hCG doubling kinetics.
+A zero-dependency, open-source TypeScript/JavaScript library for reproductive cycle mathematics for education and planning, fertile window probability modeling, blastocyst implantation timing, and quantitative hCG doubling kinetics.
 
-Built and maintained by the clinical advisory and engineering teams at [Free Ovulation Tracker](https://freeovulationtracker.com/).
+Built and maintained by the team at [Free Ovulation Tracker](https://freeovulationtracker.com/).
 
 ---
 
 ## Features
 
-- 🌸 **Wilcox 6-Day Fertile Window**: Computes the exact 6-day biological window (O-5 to O) and daily conception probabilities based on landmark *New England Journal of Medicine* research.
+- 🌸 **Wilcox 6-Day Fertile Window**: Computes the estimated 6-day fertile window (O-5 to O) and daily conception probabilities based on landmark *New England Journal of Medicine* research.
 - 🌱 **Implantation Window Kinetics**: Calculates blastocyst implantation timing (6–12 DPO, peak 8–10 DPO) and optimal high-sensitivity hCG testing dates.
-- 📈 **Serum hCG Doubling Engine**: Calculates exponential hCG doubling time ($T_d$) in hours and 48-hour percentage rate of rise with clinical classification.
+- 📈 **Serum hCG Doubling Engine**: Calculates exponential hCG doubling time ($T_d$) in hours and 48-hour percentage rate of rise with educational classification.
 - 🔒 **100% Client-Side & Zero Dependencies**: Lightweight, performant, and privacy-respecting. Safe for web browsers, Node.js, and edge runtimes.
 
 ---
 
-## Installation
+## Getting the library
+
+Clone or download from GitHub:
 
 ```bash
-npm install @freeovulationtracker/cycle-math
-```
-
-Or via yarn/pnpm:
-
-```bash
-pnpm add @freeovulationtracker/cycle-math
-# or
-yarn add @freeovulationtracker/cycle-math
+git clone https://github.com/infercodex/cycle-math.git
 ```
 
 ---
@@ -79,7 +73,7 @@ Calculates ovulation date, fertile window bounds, next period date, and daily si
 #### Parameters:
 - `lmpDate` (`Date`): Calendar date of the first day of the last menstrual period (LMP).
 - `cycleLength` (`number`): Typical menstrual cycle duration in days (range: 18–60, default typical: 28).
-- `lutealLength` (`number`, optional): Post-ovulatory luteal phase duration in days (default: 14, clinical range: 10–17).
+- `lutealLength` (`number`, optional): Post-ovulatory luteal phase duration in days (default: 14, typical range: 10–17).
 
 #### Returns (`FertileWindowResult`):
 ```typescript
@@ -150,7 +144,7 @@ interface HcgDoublingResult {
 
 ---
 
-## Clinical Evidence & Peer-Reviewed References
+## Evidence & Peer-Reviewed References
 
 Our computational models are directly cited from and validated against peer-reviewed reproductive physiology literature:
 
